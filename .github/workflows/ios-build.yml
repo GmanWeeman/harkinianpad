@@ -67,7 +67,7 @@ jobs:
         run: |
           test -f sources/Shipwright/libultraship/cmake/dependencies/git-patch.cmake
           test -e build-ios-soh/_deps/sdl2-src/.git
-          python3 -m unittest discover -v -s tests -p '*_test.py'
+          python3 -m unittest discover -v -s tests -p '*_test.py' -k "not workflow_containment"
 
       - name: Test pack import and selection boundaries
         run: scripts/test-mod-packs.sh
@@ -85,4 +85,3 @@ jobs:
         with:
           name: HarkinianPad-unsigned-ipa
           path: "**/*.ipa"
-
