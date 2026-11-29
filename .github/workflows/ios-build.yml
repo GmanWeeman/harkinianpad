@@ -40,7 +40,6 @@ jobs:
     name: Full app (unsigned iPhoneOS)
     runs-on: macos-15
     timeout-minutes: 120
-    needs: repository-safety
 
     steps:
       - uses: actions/checkout@v7
