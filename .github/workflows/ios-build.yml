@@ -81,5 +81,9 @@ jobs:
             exit 1
           fi
 
-      # Compile and package checks are not publication clearance. Full personal
-      # IPAs stay on the runner and must not become public-repository artifacts.
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: HarkinianPad-unsigned-ipa
+          path: "**/*.ipa"
+
